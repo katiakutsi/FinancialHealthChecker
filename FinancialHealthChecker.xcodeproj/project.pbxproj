@@ -9,6 +9,9 @@
 /* Begin PBXFileReference section */
 		304160DC30B3342200309CC4 /* FinancialHealthChecker.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = FinancialHealthChecker.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		304160EA30B3377000309CC4 /* FinancialHealthCheckerDomain */ = {isa = PBXFileReference; lastKnownFileType = wrapper; name = FinancialHealthCheckerDomain; path = Packages/Features/FinancialHealthChecker/FinancialHealthCheckerDomain; sourceTree = "<group>"; };
+		30416A3E30B3451D00309CC4 /* Networking */ = {isa = PBXFileReference; lastKnownFileType = wrapper; name = Networking; path = Packages/Core/Networking; sourceTree = "<group>"; };
+		30416A3F30B3454A00309CC4 /* Storage */ = {isa = PBXFileReference; lastKnownFileType = wrapper; name = Storage; path = Packages/Core/Storage; sourceTree = "<group>"; };
+		30416A4030B3482B00309CC4 /* FinancialHealthCheckerData */ = {isa = PBXFileReference; lastKnownFileType = wrapper; name = FinancialHealthCheckerData; path = Packages/Features/FinancialHealthChecker/FinancialHealthCheckerData; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedRootGroup section */
@@ -33,6 +36,9 @@
 		304160D330B3342200309CC4 = {
 			isa = PBXGroup;
 			children = (
+				30416A4030B3482B00309CC4 /* FinancialHealthCheckerData */,
+				30416A3F30B3454A00309CC4 /* Storage */,
+				30416A3E30B3451D00309CC4 /* Networking */,
 				304160EA30B3377000309CC4 /* FinancialHealthCheckerDomain */,
 				304160DE30B3342200309CC4 /* FinancialHealthChecker */,
 				304160DD30B3342200309CC4 /* Products */,
