@@ -6,6 +6,14 @@
 	objectVersion = 77;
 	objects = {
 
+/* Begin PBXBuildFile section */
+		30416A4530B350C800309CC4 /* FinancialHealthCheckerData in Frameworks */ = {isa = PBXBuildFile; productRef = 30416A4430B350C800309CC4 /* FinancialHealthCheckerData */; };
+		30416A4730B350CB00309CC4 /* FinancialHealthCheckerDomain in Frameworks */ = {isa = PBXBuildFile; productRef = 30416A4630B350CB00309CC4 /* FinancialHealthCheckerDomain */; };
+		30416A4930B350CE00309CC4 /* FinancialHealthCheckerPresentation in Frameworks */ = {isa = PBXBuildFile; productRef = 30416A4830B350CE00309CC4 /* FinancialHealthCheckerPresentation */; };
+		30416A4B30B350D100309CC4 /* Networking in Frameworks */ = {isa = PBXBuildFile; productRef = 30416A4A30B350D100309CC4 /* Networking */; };
+		30416A4D30B350D400309CC4 /* Storage in Frameworks */ = {isa = PBXBuildFile; productRef = 30416A4C30B350D400309CC4 /* Storage */; };
+/* End PBXBuildFile section */
+
 /* Begin PBXFileReference section */
 		304160DC30B3342200309CC4 /* FinancialHealthChecker.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = FinancialHealthChecker.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		304160EA30B3377000309CC4 /* FinancialHealthCheckerDomain */ = {isa = PBXFileReference; lastKnownFileType = wrapper; name = FinancialHealthCheckerDomain; path = Packages/Features/FinancialHealthChecker/FinancialHealthCheckerDomain; sourceTree = "<group>"; };
@@ -29,6 +37,11 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				30416A4730B350CB00309CC4 /* FinancialHealthCheckerDomain in Frameworks */,
+				30416A4930B350CE00309CC4 /* FinancialHealthCheckerPresentation in Frameworks */,
+				30416A4B30B350D100309CC4 /* Networking in Frameworks */,
+				30416A4D30B350D400309CC4 /* Storage in Frameworks */,
+				30416A4530B350C800309CC4 /* FinancialHealthCheckerData in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -45,6 +58,7 @@
 				30416A3E30B3451D00309CC4 /* Networking */,
 				304160EA30B3377000309CC4 /* FinancialHealthCheckerDomain */,
 				304160DE30B3342200309CC4 /* FinancialHealthChecker */,
+				30416A4330B350C800309CC4 /* Frameworks */,
 				304160DD30B3342200309CC4 /* Products */,
 			);
 			sourceTree = "<group>";
@@ -55,6 +69,13 @@
 				304160DC30B3342200309CC4 /* FinancialHealthChecker.app */,
 			);
 			name = Products;
+			sourceTree = "<group>";
+		};
+		30416A4330B350C800309CC4 /* Frameworks */ = {
+			isa = PBXGroup;
+			children = (
+			);
+			name = Frameworks;
 			sourceTree = "<group>";
 		};
 /* End PBXGroup section */
@@ -77,6 +98,11 @@
 			);
 			name = FinancialHealthChecker;
 			packageProductDependencies = (
+				30416A4430B350C800309CC4 /* FinancialHealthCheckerData */,
+				30416A4630B350CB00309CC4 /* FinancialHealthCheckerDomain */,
+				30416A4830B350CE00309CC4 /* FinancialHealthCheckerPresentation */,
+				30416A4A30B350D100309CC4 /* Networking */,
+				30416A4C30B350D400309CC4 /* Storage */,
 			);
 			productName = FinancialHealthChecker;
 			productReference = 304160DC30B3342200309CC4 /* FinancialHealthChecker.app */;
@@ -342,6 +368,29 @@
 			defaultConfigurationName = Release;
 		};
 /* End XCConfigurationList section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		30416A4430B350C800309CC4 /* FinancialHealthCheckerData */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = FinancialHealthCheckerData;
+		};
+		30416A4630B350CB00309CC4 /* FinancialHealthCheckerDomain */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = FinancialHealthCheckerDomain;
+		};
+		30416A4830B350CE00309CC4 /* FinancialHealthCheckerPresentation */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = FinancialHealthCheckerPresentation;
+		};
+		30416A4A30B350D100309CC4 /* Networking */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = Networking;
+		};
+		30416A4C30B350D400309CC4 /* Storage */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = Storage;
+		};
+/* End XCSwiftPackageProductDependency section */
 	};
 	rootObject = 304160D430B3342200309CC4 /* Project object */;
 }
