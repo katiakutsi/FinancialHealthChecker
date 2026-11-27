@@ -7,7 +7,7 @@ public enum AnswerValidationIssue: Equatable {
 }
 
 public enum AnswerValidator {
-    public static func validate(answer: Answer?, for question: Question) -> AnswerValidationIssue? {
+    public static func validate(_ answer: Answer?, for question: Question) -> AnswerValidationIssue? {
         let rules = question.validation
         guard let answer else { return .required }
         

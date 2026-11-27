@@ -30,7 +30,7 @@ extension Question {
         case singleChoice
         case multipleChoice
         case number
-        case unsupported
+        case unsupported(String)
     }
 }
 
