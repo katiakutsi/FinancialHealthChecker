@@ -1,4 +1,4 @@
-public struct QuestionProgress {
+public struct QuestionProgress: Sendable {
     public let current: Int
     public let total: Int
     

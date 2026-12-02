@@ -1,4 +1,4 @@
-public enum FinancialHealthCheckError: Error {
+public enum FinancialHealthCheckError: Error, Equatable {
     /// Our picture of the session is behind the server's. Resync.
     case outOfDate
     /// The server no longer has this session. Clear the id and start fresh.

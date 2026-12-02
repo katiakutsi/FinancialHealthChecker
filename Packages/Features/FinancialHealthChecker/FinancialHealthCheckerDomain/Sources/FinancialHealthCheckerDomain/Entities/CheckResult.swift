@@ -1,4 +1,4 @@
-public struct CheckResult {
+public struct CheckResult: Sendable {
     public let score: Int
     public let category: Category
     
@@ -11,7 +11,7 @@ public struct CheckResult {
 // MARK: - Category
 
 extension CheckResult {
-    public enum Category {
+    public enum Category: Sendable {
         case poor
         case fair
         case good
