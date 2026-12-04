@@ -1,6 +1,6 @@
 import Testing
 import Foundation
-@testable import FinancialHealthCheckerDomain
+import FinancialHealthCheckerDomain
 
 struct StartOrResumeSessionUseCaseTests {
     let sut: DefaultStartOrResumeSessionUseCase

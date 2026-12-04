@@ -1,0 +1,5 @@
+{
+    "error": "VALIDATION_ERROR",
+    "field": "emergency_fund",
+    "message": "The maximum value is 36."
+}

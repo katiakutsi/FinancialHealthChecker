@@ -1,6 +1,6 @@
 import Foundation
 import Testing
-@testable import FinancialHealthCheckerDomain
+import FinancialHealthCheckerDomain
 
 struct SubmitAnswerUseCaseTests {
     let sut: DefaultSubmitAnswerUseCase

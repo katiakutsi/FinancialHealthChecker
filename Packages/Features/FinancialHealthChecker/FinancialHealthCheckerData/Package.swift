@@ -27,7 +27,12 @@ let package = Package(
         ),
         .testTarget(
             name: "FinancialHealthCheckerDataTests",
-            dependencies: ["FinancialHealthCheckerData"]
+            dependencies: [
+                "FinancialHealthCheckerData",
+                .product(name: "FinancialHealthCheckerDomain", package: "FinancialHealthCheckerDomain"),
+                .product(name: "Networking", package: "Networking"),
+            ],
+            resources: [.copy("Fixtures")]
         ),
     ],
     swiftLanguageModes: [.v6]
