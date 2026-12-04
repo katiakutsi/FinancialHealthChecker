@@ -1,7 +1,19 @@
 import Foundation
 import FinancialHealthCheckerDomain
+import Networking
 
 enum ErrorMapper {
+    static func map(_ error: NetworkError) -> FinancialHealthCheckError {
+        switch error {
+        case .noReply:
+            .network
+        case .badStatus(let statusCode, let body):
+            map(statusCode: statusCode, data: body)
+        case .encodingFailed, .decodingFailed:
+            .unexpected
+        }
+    }
+    
     static func map(statusCode: Int, data: Data) -> FinancialHealthCheckError {
         let body = try? JSONDecoder().decode(ErrorBodyDTO.self, from: data)
         switch (statusCode, body?.error) {
