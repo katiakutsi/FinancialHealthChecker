@@ -1,4 +1,4 @@
-public struct Question: Sendable {
+public struct Question: Sendable, Hashable {
     public let id: String
     public let title: String
     public let description: String?
@@ -26,7 +26,7 @@ public struct Question: Sendable {
 // MARK: - Kind
 
 extension Question {
-    public enum Kind: Sendable {
+    public enum Kind: Sendable, Hashable {
         case singleChoice
         case multipleChoice
         case number
@@ -37,7 +37,7 @@ extension Question {
 // MARK: - Option
 
 extension Question {
-    public struct Option: Sendable {
+    public struct Option: Sendable, Hashable {
         public let id: String
         public let title: String
         
@@ -51,7 +51,7 @@ extension Question {
 // MARK: - Validation
 
 extension Question {
-    public struct Validation: Sendable {
+    public struct Validation: Sendable, Hashable {
         public let isRequired: Bool
         public let min: Double?
         public let max: Double?

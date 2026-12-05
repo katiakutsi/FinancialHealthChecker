@@ -1,0 +1,65 @@
+import Combine
+import Observation
+import FinancialHealthCheckerDomain
+
+@MainActor
+@Observable
+public final class FinancialHealthCheckCoordinator {
+    var path: [Route] = []
+    
+    let introViewModel: IntroViewModel
+    private(set) var questionViewModel: QuestionViewModel?
+    private(set) var resultViewModel: ResultViewModel?
+
+    private let submitUseCase: SubmitAnswerUseCase
+    private var cancellables = Set<AnyCancellable>()
+
+    public init(
+        startUseCase: StartOrResumeSessionUseCase,
+        submitUseCase: SubmitAnswerUseCase
+    ) {
+        self.submitUseCase = submitUseCase
+        
+        introViewModel = IntroViewModel(useCase: startUseCase)
+        introViewModel.outcomePublisher
+            .sink { [weak self] outcome in
+                self?.show(outcome.snapshot)
+            }
+            .store(in: &cancellables)
+    }
+
+    private func show(_ snapshot: SessionSnapshot) {
+        switch snapshot {
+        case .inProgress(let question, let progress):
+            questionViewModel = makeQuestionViewModel(for: question)
+            path = [.question(question, progress)]
+        case .completed(let result):
+            resultViewModel = makeResultViewModel(for: result)
+            path = [.result(result)]
+        }
+    }
+
+    private func restart() {
+        path = []
+    }
+
+    private func makeQuestionViewModel(for question: Question) -> QuestionViewModel {
+        let viewModel = QuestionViewModel(question: question, useCase: submitUseCase)
+        viewModel.snapshotPublisher
+            .sink { [weak self] snapshot in
+                self?.show(snapshot)
+            }
+            .store(in: &cancellables)
+        return viewModel
+    }
+
+    private func makeResultViewModel(for result: CheckResult) -> ResultViewModel {
+        let viewModel = ResultViewModel(result: result)
+        viewModel.restartPublisher
+            .sink { [weak self] _ in
+                self?.restart()
+            }
+            .store(in: &cancellables)
+        return viewModel
+    }
+}

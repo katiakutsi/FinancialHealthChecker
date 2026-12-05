@@ -1,17 +1,13 @@
-//
-//  FinancialHealthCheckerApp.swift
-//  FinancialHealthChecker
-//
-//  Created by Khatia Khutsishvili on 22/11/2026.
-//
-
 import SwiftUI
+import FinancialHealthCheckerPresentation
 
 @main
 struct FinancialHealthCheckerApp: App {
+    @State private var coordinator = AppComposition.makeCoordinator()
+
     var body: some Scene {
         WindowGroup {
-            ContentView()
+            FinancialHealthCheckRootView(coordinator: coordinator)
         }
     }
 }
