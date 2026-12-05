@@ -5,7 +5,11 @@ import FinancialHealthCheckerDomain
 @MainActor
 @Observable
 public final class FinancialHealthCheckCoordinator {
-    var path: [Route] = []
+    var path: [Route] = [] {
+        didSet {
+            if path.isEmpty { introViewModel.refresh() }
+        }
+    }
     
     let introViewModel: IntroViewModel
     private(set) var questionViewModel: QuestionViewModel?
@@ -40,6 +44,7 @@ public final class FinancialHealthCheckCoordinator {
     }
 
     private func restart() {
+        introViewModel.refresh()
         path = []
     }
 

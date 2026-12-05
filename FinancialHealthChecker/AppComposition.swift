@@ -7,12 +7,9 @@ import FinancialHealthCheckerPresentation
 @MainActor
 enum AppComposition {
     static func makeCoordinator() -> FinancialHealthCheckCoordinator {
-        guard let baseUrl = AppConfiguration.apiBaseURL else {
-            fatalError("Invalid API base URL")
-        }
         let client = JSONClient(
             httpClient: URLSessionHTTPClient(),
-            baseURL: baseUrl
+            baseURL: AppConfiguration.apiBaseURL
         )
         let repository = DefaultFinancialHealthCheckRepository(client: client)
         let idStore = KeyValueSessionIdStore(store: UserDefaultsKeyValueStore())

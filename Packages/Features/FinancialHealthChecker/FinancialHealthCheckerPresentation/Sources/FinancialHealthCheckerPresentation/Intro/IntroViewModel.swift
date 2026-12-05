@@ -5,7 +5,7 @@ import FinancialHealthCheckerDomain
 @MainActor
 @Observable
 public final class IntroViewModel {
-    public let hasSavedSession: Bool
+    public private(set) var hasSavedSession: Bool
     public private(set) var isLoading = false
     public private(set) var error: FinancialHealthCheckError?
     
@@ -33,5 +33,9 @@ public final class IntroViewModel {
         } catch {
             self.error = .unexpected
         }
+    }
+    
+    public func refresh() {
+        hasSavedSession = useCase.hasSavedSession
     }
 }
