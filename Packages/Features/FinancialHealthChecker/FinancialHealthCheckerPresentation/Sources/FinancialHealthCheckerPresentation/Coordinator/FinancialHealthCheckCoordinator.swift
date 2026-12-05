@@ -67,11 +67,18 @@ public final class FinancialHealthCheckCoordinator {
 
     private func makeResultViewModel(for result: CheckResult) -> ResultViewModel {
         let viewModel = ResultViewModel(result: result)
-        viewModel.restartPublisher
-            .sink { [weak self] _ in
-                self?.restart()
+        viewModel.finishPublisher
+            .sink { [weak self] in self?.restart() }
+            .store(in: &cancellables)
+
+        viewModel.retakePublisher
+            .sink { [weak self] in
+                guard let self else { return }
+                restart()
+                Task { await self.introViewModel.start() }
             }
             .store(in: &cancellables)
+
         return viewModel
     }
 }

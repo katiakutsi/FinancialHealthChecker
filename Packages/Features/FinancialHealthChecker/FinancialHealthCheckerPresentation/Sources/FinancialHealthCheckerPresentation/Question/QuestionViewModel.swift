@@ -6,7 +6,11 @@ import Combine
 @Observable
 public final class QuestionViewModel {
     public let question: Question
-    public var answer: Answer?
+    public var answer: Answer? {
+        didSet {
+            if case .fixAnswer = problem { problem = nil }
+        }
+    }
     public private(set) var isSubmitting = false
     public private(set) var problem: SubmitProblem?
     public let notice: QuestionNotice?
@@ -21,6 +25,12 @@ public final class QuestionViewModel {
     private let sessionGoneSubject = PassthroughSubject<Void, Never>()
     public var sessionGonePublisher: AnyPublisher<Void, Never> {
         sessionGoneSubject.eraseToAnyPublisher()
+    }
+    
+    public var canSubmit: Bool {
+        guard !isSubmitting, answer != nil else { return false }
+        if case .fixAnswer = problem { return false }
+        return true
     }
 
     public init(

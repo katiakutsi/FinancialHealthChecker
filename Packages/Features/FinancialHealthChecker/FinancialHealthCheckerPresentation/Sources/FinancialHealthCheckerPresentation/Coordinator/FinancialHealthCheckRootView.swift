@@ -1,4 +1,5 @@
 import SwiftUI
+import DesignSystem
 
 public struct FinancialHealthCheckRootView: View {
     @Bindable var coordinator: FinancialHealthCheckCoordinator
@@ -14,5 +15,6 @@ public struct FinancialHealthCheckRootView: View {
                     coordinator.makeView(for: route)
                 }
         }
+        .tint(PColor.textPrimary)
     }
 }
