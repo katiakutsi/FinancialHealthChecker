@@ -1,6 +1,6 @@
 import Foundation
 
-public protocol SessionIdStore {
+public protocol SessionIdStore: Sendable {
     func load() -> UUID?
     func save(_ id: UUID)
     func clear()

@@ -1,9 +1,10 @@
 import Foundation
 
 public struct UserDefaultsKeyValueStore: KeyValueStore {
-    private let defaults: UserDefaults
+    // UserDefaults is documented as thread-safe but isn't marked Sendable in the SDK.
+    nonisolated(unsafe)  private let defaults: UserDefaults
     
-    init(defaults: UserDefaults = .standard) {
+    public init(defaults: UserDefaults = .standard) {
         self.defaults = defaults
     }
     

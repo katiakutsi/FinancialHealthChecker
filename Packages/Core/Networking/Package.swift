@@ -20,6 +20,5 @@ let package = Package(
             name: "NetworkingTests",
             dependencies: ["Networking"]
         ),
-    ],
-    swiftLanguageModes: [.v6]
+    ]
 )

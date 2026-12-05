@@ -1,7 +1,7 @@
 import Foundation
 @testable import FinancialHealthCheckerDomain
 
-final class InMemorySessionIdStore: SessionIdStore {
+final class InMemorySessionIdStore: SessionIdStore, @unchecked Sendable {
     var id: UUID?
     
     init(id: UUID? = nil) {

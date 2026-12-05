@@ -1,6 +1,6 @@
 import Foundation
 
-public struct JSONClient {
+public struct JSONClient: Sendable {
     private let httpClient: HTTPClient
     private let baseURL: URL
     

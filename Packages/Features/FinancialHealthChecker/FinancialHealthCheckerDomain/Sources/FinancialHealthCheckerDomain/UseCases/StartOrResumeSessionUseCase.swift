@@ -1,6 +1,6 @@
 import Foundation
 
-public struct StartOutcome {
+public struct StartOutcome: Sendable {
     public let snapshot: SessionSnapshot
     public let startedFresh: Bool // user had a session, and it was lost
     
@@ -10,7 +10,7 @@ public struct StartOutcome {
     }
 }
 
-public protocol StartOrResumeSessionUseCase {
+public protocol StartOrResumeSessionUseCase: Sendable {
     var hasSavedSession: Bool { get }
     func execute() async throws -> StartOutcome
 }

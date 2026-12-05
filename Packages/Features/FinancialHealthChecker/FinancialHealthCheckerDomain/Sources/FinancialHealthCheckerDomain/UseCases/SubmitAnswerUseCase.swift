@@ -1,6 +1,6 @@
 import Foundation
 
-public protocol SubmitAnswerUseCase {
+public protocol SubmitAnswerUseCase: Sendable {
     func submit(questionId: String, answer: Answer) async throws -> SessionSnapshot
 }
 

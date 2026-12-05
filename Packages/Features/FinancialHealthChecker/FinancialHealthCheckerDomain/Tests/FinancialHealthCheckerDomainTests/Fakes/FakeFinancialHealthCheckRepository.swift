@@ -1,7 +1,7 @@
 import Foundation
 @testable import FinancialHealthCheckerDomain
 
-final class FakeFinancialHealthCheckRepository: FinancialHealthCheckRepository {
+final class FakeFinancialHealthCheckRepository: FinancialHealthCheckRepository, @unchecked Sendable {
     // What the "server" answers. The test sets these
     var startResults: [Result<SessionSnapshot, Error>] = []
     var submitResult: Result<SessionSnapshot, Error> = .failure(FinancialHealthCheckError.unexpected)
