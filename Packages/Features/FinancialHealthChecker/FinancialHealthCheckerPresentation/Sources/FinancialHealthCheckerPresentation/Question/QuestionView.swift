@@ -8,6 +8,10 @@ struct QuestionView: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: 16) {
+            if viewModel.notice == .startedOver {
+                Text("We couldn't find your previous session, so this is a new one.")
+                    .font(.footnote)
+            }
             Text("\(progress.current) / \(progress.total)")
             Text(viewModel.question.title).font(.title2)
             if let description = viewModel.question.description {
@@ -16,15 +20,27 @@ struct QuestionView: View {
 
             input
 
-            if let error = viewModel.error {
-                Text("Error: \(String(describing: error))")
+            if case .fixAnswer(let message) = viewModel.problem {
+                Text(message)
+                    .font(.footnote)
+                    .foregroundStyle(.red)
             }
+            
+            if viewModel.problem == .tryAgain {
+                Text("Couldn't reach the server. Check your connection and tap Submit again.")
+                    .font(.footnote)
+                    .foregroundStyle(.secondary)
+            }
+            
             Button("Submit") {
                 Task { await viewModel.submit() }
             }
             .disabled(viewModel.isSubmitting)
         }
         .padding()
+        .onChange(of: numberText) { _, newText in
+            viewModel.answer = Double(newText).map(Answer.number)
+        }
     }
 
     @ViewBuilder

@@ -7,8 +7,9 @@ import FinancialHealthCheckerDomain
 public final class IntroViewModel {
     public private(set) var hasSavedSession: Bool
     public private(set) var isLoading = false
-    public private(set) var error: FinancialHealthCheckError?
-    
+    public private(set) var problem: IntroProblem?
+    public private(set) var notice: IntroNotice?
+
     private let useCase: StartOrResumeSessionUseCase
     private let outcomeSubject = PassthroughSubject<StartOutcome, Never>()
     public var outcomePublisher: AnyPublisher<StartOutcome, Never> {
@@ -24,18 +25,21 @@ public final class IntroViewModel {
         guard !isLoading else { return }
         isLoading = true
         defer { isLoading = false }
-        error = nil
+        problem = nil
+        notice = nil
         do {
             let outcome = try await useCase.execute()
             outcomeSubject.send(outcome)
-        } catch let failure as FinancialHealthCheckError {
-            error = failure
         } catch {
-            self.error = .unexpected
+            problem = .tryAgain
         }
     }
     
     public func refresh() {
         hasSavedSession = useCase.hasSavedSession
+    }
+    
+    func showSessionExpired() {
+        notice = .sessionExpired
     }
 }

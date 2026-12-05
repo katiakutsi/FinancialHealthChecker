@@ -8,37 +8,48 @@ public final class QuestionViewModel {
     public let question: Question
     public var answer: Answer?
     public private(set) var isSubmitting = false
-    public private(set) var error: FinancialHealthCheckError?
-
+    public private(set) var problem: SubmitProblem?
+    public let notice: QuestionNotice?
+    
     private let useCase: SubmitAnswerUseCase
+    
     private let snapshotSubject = PassthroughSubject<SessionSnapshot, Never>()
     public var snapshotPublisher: AnyPublisher<SessionSnapshot, Never> {
         snapshotSubject.eraseToAnyPublisher()
+    }
+    
+    private let sessionGoneSubject = PassthroughSubject<Void, Never>()
+    public var sessionGonePublisher: AnyPublisher<Void, Never> {
+        sessionGoneSubject.eraseToAnyPublisher()
     }
 
     public init(
         question: Question,
         useCase: SubmitAnswerUseCase,
+        notice: QuestionNotice? = nil
     ) {
         self.question = question
         self.useCase = useCase
+        self.notice = notice
     }
     
     public func submit() async {
         guard !isSubmitting, let answer else { return }
         isSubmitting = true
         defer { isSubmitting = false }
-        error = nil
+        problem = nil
         do {
             let snapshot = try await useCase.submit(
                 questionId: question.id,
                 answer: answer
             )
             snapshotSubject.send(snapshot)
-        } catch let failure as FinancialHealthCheckError {
-            error = failure
+        } catch FinancialHealthCheckError.validation(_, let message) {
+            problem = .fixAnswer(message: message)
+        } catch FinancialHealthCheckError.noSession {
+            sessionGoneSubject.send()
         } catch {
-            self.error = .unexpected
+            problem = .tryAgain
         }
     }
 }

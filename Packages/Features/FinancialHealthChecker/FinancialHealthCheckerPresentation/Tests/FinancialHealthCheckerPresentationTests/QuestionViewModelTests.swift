@@ -41,7 +41,7 @@ struct QuestionViewModelTests {
         await sut.submit()
 
         // Then
-        #expect(sut.error == rejection)
+        #expect(sut.problem == .fixAnswer(message: "Too low"))
         #expect(sut.isSubmitting == false)
         #expect(sut.answer != nil)
     }

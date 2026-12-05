@@ -27,15 +27,15 @@ public final class FinancialHealthCheckCoordinator {
         introViewModel = IntroViewModel(useCase: startUseCase)
         introViewModel.outcomePublisher
             .sink { [weak self] outcome in
-                self?.show(outcome.snapshot)
+                self?.show(outcome.snapshot, notice: outcome.startedFresh ? .startedOver : nil)
             }
             .store(in: &cancellables)
     }
 
-    private func show(_ snapshot: SessionSnapshot) {
+    private func show(_ snapshot: SessionSnapshot, notice: QuestionNotice? = nil) {
         switch snapshot {
         case .inProgress(let question, let progress):
-            questionViewModel = makeQuestionViewModel(for: question)
+            questionViewModel = makeQuestionViewModel(for: question, notice: notice)
             path = [.question(question, progress)]
         case .completed(let result):
             resultViewModel = makeResultViewModel(for: result)
@@ -47,13 +47,21 @@ public final class FinancialHealthCheckCoordinator {
         path = []
     }
 
-    private func makeQuestionViewModel(for question: Question) -> QuestionViewModel {
-        let viewModel = QuestionViewModel(question: question, useCase: submitUseCase)
+    private func makeQuestionViewModel(for question: Question, notice: QuestionNotice?) -> QuestionViewModel {
+        let viewModel = QuestionViewModel(question: question, useCase: submitUseCase, notice: notice)
         viewModel.snapshotPublisher
             .sink { [weak self] snapshot in
                 self?.show(snapshot)
             }
             .store(in: &cancellables)
+        
+        viewModel.sessionGonePublisher
+            .sink { [weak self] in
+                self?.introViewModel.showSessionExpired()
+                self?.restart()
+            }
+            .store(in: &cancellables)
+    
         return viewModel
     }
 
