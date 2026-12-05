@@ -44,7 +44,6 @@ public final class FinancialHealthCheckCoordinator {
     }
 
     private func restart() {
-        introViewModel.refresh()
         path = []
     }
 
