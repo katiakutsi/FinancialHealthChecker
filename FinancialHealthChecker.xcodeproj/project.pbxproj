@@ -22,6 +22,7 @@
 		30416A4030B3482B00309CC4 /* FinancialHealthCheckerData */ = {isa = PBXFileReference; lastKnownFileType = wrapper; name = FinancialHealthCheckerData; path = Packages/Features/FinancialHealthChecker/FinancialHealthCheckerData; sourceTree = "<group>"; };
 		30416A4130B34D6900309CC4 /* DesignSystem */ = {isa = PBXFileReference; lastKnownFileType = wrapper; name = DesignSystem; path = Packages/Core/DesignSystem; sourceTree = "<group>"; };
 		30416A4230B34DEC00309CC4 /* FinancialHealthCheckerPresentation */ = {isa = PBXFileReference; lastKnownFileType = wrapper; name = FinancialHealthCheckerPresentation; path = Packages/Features/FinancialHealthChecker/FinancialHealthCheckerPresentation; sourceTree = "<group>"; };
+		30DCE4A730C60F850076E045 /* FinancialHealthChecker.xctestplan */ = {isa = PBXFileReference; lastKnownFileType = text; path = FinancialHealthChecker.xctestplan; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedRootGroup section */
@@ -58,6 +59,7 @@
 				30416A3E30B3451D00309CC4 /* Networking */,
 				304160EA30B3377000309CC4 /* FinancialHealthCheckerDomain */,
 				304160DE30B3342200309CC4 /* FinancialHealthChecker */,
+				30DCE4A730C60F850076E045 /* FinancialHealthChecker.xctestplan */,
 				30416A4330B350C800309CC4 /* Frameworks */,
 				304160DD30B3342200309CC4 /* Products */,
 			);

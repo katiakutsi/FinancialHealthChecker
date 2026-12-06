@@ -1,0 +1,52 @@
+{
+  "configurations" : [
+    {
+      "id" : "ADFC4A3D-FFE9-4204-813D-83CF41F0A937",
+      "name" : "Configuration 1",
+      "options" : {
+
+      }
+    }
+  ],
+  "defaultOptions" : {
+    "testTimeoutsEnabled" : true
+  },
+  "testTargets" : [
+    {
+      "target" : {
+        "containerPath" : "container:Packages\/Core\/Storage",
+        "identifier" : "StorageTests",
+        "name" : "StorageTests"
+      }
+    },
+    {
+      "target" : {
+        "containerPath" : "container:Packages\/Core\/Networking",
+        "identifier" : "NetworkingTests",
+        "name" : "NetworkingTests"
+      }
+    },
+    {
+      "target" : {
+        "containerPath" : "container:Packages\/Features\/FinancialHealthChecker\/FinancialHealthCheckerData",
+        "identifier" : "FinancialHealthCheckerDataTests",
+        "name" : "FinancialHealthCheckerDataTests"
+      }
+    },
+    {
+      "target" : {
+        "containerPath" : "container:Packages\/Features\/FinancialHealthChecker\/FinancialHealthCheckerDomain",
+        "identifier" : "FinancialHealthCheckerDomainTests",
+        "name" : "FinancialHealthCheckerDomainTests"
+      }
+    },
+    {
+      "target" : {
+        "containerPath" : "container:Packages\/Features\/FinancialHealthChecker\/FinancialHealthCheckerPresentation",
+        "identifier" : "FinancialHealthCheckerPresentationTests",
+        "name" : "FinancialHealthCheckerPresentationTests"
+      }
+    }
+  ],
+  "version" : 1
+}
