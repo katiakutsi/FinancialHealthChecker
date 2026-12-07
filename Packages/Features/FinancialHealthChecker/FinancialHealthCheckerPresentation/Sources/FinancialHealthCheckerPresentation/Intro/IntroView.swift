@@ -11,9 +11,9 @@ struct IntroView: View {
             HeroIcon(icon: .trendingUp)
 
             VStack(spacing: PSpacing.small) {
-                Text("How healthy are your finances?")
+                Text(.introTitle)
                     .pFont(.headingMd).foregroundStyle(PColor.textPrimary)
-                Text("5 questions, 2 minutes.")
+                Text(.introSubtitle)
                     .pFont(.bodyLg).foregroundStyle(PColor.textSecondary)
             }
             .multilineTextAlignment(.center)
@@ -22,16 +22,16 @@ struct IntroView: View {
             
             VStack(spacing: PSpacing.medium) {
                 if viewModel.notice == .sessionExpired {
-                    Text("We couldn't find your previous session, so you'll need to start again.")
+                    Text(.sessionExpiredNotice)
                         .pFont(.bodySm).foregroundStyle(PColor.textSecondary)
                 }
                 if viewModel.problem == .tryAgain {
-                    Text("Couldn't reach the server. Check your connection and try again.")
+                    Text(.networkError)
                         .pFont(.bodySm).foregroundStyle(PColor.error)
                 }
 
                 PButton(
-                    title: viewModel.hasSavedSession ? "Resume" : "Start",
+                    title: viewModel.hasSavedSession ? String(localized: .resume) : String(localized: .start),
                     trailingIcon: .arrowRight,
                     isLoading: viewModel.isLoading
                 ) {

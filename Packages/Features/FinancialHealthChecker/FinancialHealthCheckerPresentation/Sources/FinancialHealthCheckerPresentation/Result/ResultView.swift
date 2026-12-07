@@ -8,9 +8,11 @@ struct ResultView: View {
         VStack(spacing: PSpacing.xxLarge) {
             Spacer(minLength: 0)
 
-            ScoreRing(progress: viewModel.progress,
-                      value: viewModel.scoreText,
-                      caption: "/100")
+            ScoreRing(
+                progress: viewModel.progress,
+                value: viewModel.scoreText,
+                caption: String(localized: ._100)
+            )
 
             VStack(spacing: PSpacing.small) {
                 Text(viewModel.categoryTitle)
@@ -23,8 +25,10 @@ struct ResultView: View {
             Spacer(minLength: 0)
 
             VStack(spacing: PSpacing.medium) {
-                PButton(title: "Finish") { viewModel.finish() }
-                PButton(title: "Retake", variant: .secondary, leadingIcon: .retake) {
+                PButton(title: String(localized: .finish)) {
+                    viewModel.finish()
+                }
+                PButton(title: String(localized: .retake), variant: .secondary, leadingIcon: .retake) {
                     viewModel.retake()
                 }
             }

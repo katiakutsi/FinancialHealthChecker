@@ -9,57 +9,73 @@ struct QuestionView: View {
     @State private var barProgress: Double?
 
     var body: some View {
+        content
+            .safeAreaInset(edge: .bottom) {
+                submitButton
+            }
+            .safeAreaInset(edge: .top, spacing: 0) {
+                progressBar
+            }
+            .onAppear {
+                withAnimation(.easeOut(duration: 0.4)) {
+                    barProgress = fraction(progress.current)
+                }
+            }
+            .toolbar {
+                ToolbarItem(placement: .principal) {
+                    Text(.questionTitle(progress.current, progress.total))
+                        .pFont(.bodyLg).foregroundStyle(PColor.textPrimary)
+                }
+            }
+            .navigationBarTitleDisplayMode(.inline)
+            .toolbarRole(.editor)
+            .toolbarBackground(PColor.background, for: .navigationBar)
+            .toolbarBackground(.visible, for: .navigationBar)
+    }
+    
+    private var content: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: PSpacing.large) {
-                if viewModel.notice == .startedOver {
-                    Text("We couldn't find your previous session, so this is a new one.")
-                        .pFont(.bodySm).foregroundStyle(PColor.textSecondary)
-                }
-                Text(viewModel.question.title)
-                    .pFont(.headingSm).foregroundStyle(PColor.textPrimary)
-                    .fixedSize(horizontal: false, vertical: true)
-                if let description = viewModel.question.description {
-                    Text(description).pFont(.bodyMd).foregroundStyle(PColor.textSecondary)
-                }
-
+                startedOverNotice
+                questionTitle
+                questionDescription
                 input
-
-                if viewModel.problem == .tryAgain {
-                    Text("Couldn't reach the server. Check your connection and tap Submit again.")
-                        .pFont(.bodySm).foregroundStyle(PColor.textSecondary)
-                }
+                networkError
             }
             .frame(maxWidth: .infinity, alignment: .leading)
             .padding(PSpacing.xxLarge)
         }
         .background(PColor.background)
-        .safeAreaInset(edge: .bottom) {
-            PButton(title: "Submit", isLoading: viewModel.isSubmitting) {
-                Task { await viewModel.submit() }
-            }
-            .disabled(!viewModel.canSubmit)
-            .padding(.horizontal, PSpacing.xxLarge)
-            .padding(.bottom, PSpacing.large)
-            .background(PColor.background)
+    }
+    
+    @ViewBuilder
+    private var startedOverNotice: some View {
+        if viewModel.notice == .startedOver {
+            Text(.startedOverNotice)
+                .pFont(.bodySm).foregroundStyle(PColor.textSecondary)
         }
-        .safeAreaInset(edge: .top, spacing: 0) {
-            PProgressBar(progress: barProgress ?? fraction(progress.current - 1))
+    }
+    
+    @ViewBuilder
+    private var questionTitle: some View {
+        Text(viewModel.question.title)
+            .pFont(.headingSm).foregroundStyle(PColor.textPrimary)
+            .fixedSize(horizontal: false, vertical: true)
+    }
+    
+    @ViewBuilder
+    private var questionDescription: some View {
+        if let description = viewModel.question.description {
+            Text(description).pFont(.bodyMd).foregroundStyle(PColor.textSecondary)
         }
-        .onAppear {
-            withAnimation(.easeOut(duration: 0.4)) {
-                barProgress = fraction(progress.current)
-            }
+    }
+    
+    @ViewBuilder
+    private var networkError: some View {
+        if viewModel.problem == .tryAgain {
+            Text(.networkError)
+                .pFont(.bodySm).foregroundStyle(PColor.textSecondary)
         }
-        .toolbar {
-            ToolbarItem(placement: .principal) {
-                Text("Step \(progress.current) of \(progress.total)")
-                    .pFont(.bodyLg).foregroundStyle(PColor.textPrimary)
-            }
-        }
-        .navigationBarTitleDisplayMode(.inline)
-        .toolbarRole(.editor)
-        .toolbarBackground(PColor.background, for: .navigationBar)
-        .toolbarBackground(.visible, for: .navigationBar)
     }
 
     @ViewBuilder
@@ -94,7 +110,7 @@ struct QuestionView: View {
                 viewModel.answer = Double(text).map { .number($0) }
             }
         case .unsupported(let type):
-            Text("This question type (\(type)) isn't supported.")
+            Text(.unsupportedQuestionType(type))
                 .pFont(.bodyMd).foregroundStyle(PColor.textSecondary)
         }
 
@@ -102,17 +118,38 @@ struct QuestionView: View {
             Text(fixAnswerMessage).pFont(.bodySm).foregroundStyle(PColor.error)
         }
     }
+    
+    private var submitButton: some View {
+        PButton(title: String(localized: .submit), isLoading: viewModel.isSubmitting) {
+            Task {
+                await viewModel.submit()
+            }
+        }
+        .disabled(!viewModel.canSubmit)
+        .padding(.horizontal, PSpacing.xxLarge)
+        .padding(.bottom, PSpacing.large)
+        .background(PColor.background)
+    }
+    
+    private var progressBar: some View {
+        PProgressBar(progress: barProgress ?? fraction(progress.current - 1))
+    }
 
     private var fixAnswerMessage: String? {
-        if case .fixAnswer(let message) = viewModel.problem { return message }
+        if case .fixAnswer(let message) = viewModel.problem {
+            return message
+        }
         return nil
     }
 
     private func isSelected(_ id: String) -> Bool {
         switch viewModel.answer {
-        case .single(let selected):   selected == id
-        case .multiple(let selected): selected.contains(id)
-        default:                      false
+        case .single(let selected):
+            selected == id
+        case .multiple(let selected):
+            selected.contains(id)
+        default:
+            false
         }
     }
 
@@ -136,10 +173,14 @@ struct QuestionView: View {
     private var numberPlaceholder: String {
         let rules = viewModel.question.validation
         switch (rules.min, rules.max) {
-        case let (min?, max?): return "\(min.formatted()) – \(max.formatted())"
-        case let (min?, nil):  return "At least \(min.formatted())"
-        case let (nil, max?):  return "Up to \(max.formatted())"
-        case (nil, nil):       return "Enter a number"
+        case let (min?, max?):
+            return "\(min.formatted()) – \(max.formatted())"
+        case let (min?, nil):  
+            return String(localized: .minPlaceholder(min.formatted()))
+        case let (nil, max?):
+            return String(localized: .maxPlaceholder(max.formatted()))
+        case (nil, nil):
+            return String(localized: .enterNumber)
         }
     }
 }
