@@ -82,40 +82,52 @@ struct QuestionView: View {
     private var input: some View {
         switch viewModel.question.kind {
         case .singleChoice:
-            ForEach(viewModel.question.options, id: \.id) { option in
-                OptionRow(
-                    title: option.title,
-                    indicator: .radio,
-                    isSelected: isSelected(option.id)
-                ) {
-                    viewModel.answer = .single(option.id)
-                }
-            }
+            singleChoice
         case .multipleChoice:
-            ForEach(viewModel.question.options, id: \.id) { option in
-                OptionRow(title: option.title, indicator: .checkbox,
-                          isSelected: isSelected(option.id)) {
-                    toggle(option.id)
-                }
-            }
+            multipleChoice
         case .number:
-            PTextField(
-                text: $numberText,
-                placeholder: numberPlaceholder,
-                errorMessage: fixAnswerMessage,
-                isNumeric: true,
-                focusOnAppear: true
-            )
-            .onChange(of: numberText) { _, text in
-                viewModel.answer = Double(text).map { .number($0) }
-            }
+            numberField
         case .unsupported(let type):
             Text(.unsupportedQuestionType(type))
                 .pFont(.bodyMd).foregroundStyle(PColor.textSecondary)
         }
 
-        if viewModel.question.kind != .number, let fixAnswerMessage {
+        if viewModel.question.kind != .number, let fixAnswerMessage = viewModel.fixAnswerMessage {
             Text(fixAnswerMessage).pFont(.bodySm).foregroundStyle(PColor.error)
+        }
+    }
+    
+    private var singleChoice: some View {
+        ForEach(viewModel.question.options, id: \.id) { option in
+            OptionRow(
+                title: option.title,
+                indicator: .radio,
+                isSelected: viewModel.isSelected(option.id)
+            ) {
+                viewModel.answer = .single(option.id)
+            }
+        }
+    }
+    
+    private var multipleChoice: some View {
+        ForEach(viewModel.question.options, id: \.id) { option in
+            OptionRow(title: option.title, indicator: .checkbox,
+                      isSelected: viewModel.isSelected(option.id)) {
+                viewModel.toggle(option.id)
+            }
+        }
+    }
+    
+    private var numberField: some View {
+        PTextField(
+            text: $numberText,
+            placeholder: viewModel.numberPlaceholder,
+            errorMessage: viewModel.fixAnswerMessage,
+            isNumeric: true,
+            focusOnAppear: true
+        )
+        .onChange(of: numberText) { _, text in
+            viewModel.answer = Double(text).map { .number($0) }
         }
     }
     
@@ -134,53 +146,8 @@ struct QuestionView: View {
     private var progressBar: some View {
         PProgressBar(progress: barProgress ?? fraction(progress.current - 1))
     }
-
-    private var fixAnswerMessage: String? {
-        if case .fixAnswer(let message) = viewModel.problem {
-            return message
-        }
-        return nil
-    }
-
-    private func isSelected(_ id: String) -> Bool {
-        switch viewModel.answer {
-        case .single(let selected):
-            selected == id
-        case .multiple(let selected):
-            selected.contains(id)
-        default:
-            false
-        }
-    }
-
-    private func toggle(_ id: String) {
-        var ids: [String] = []
-        if case .multiple(let current) = viewModel.answer {
-            ids = current
-        }
-        if let index = ids.firstIndex(of: id) {
-            ids.remove(at: index)
-        } else {
-            ids.append(id)
-        }
-        viewModel.answer = ids.isEmpty ? nil : .multiple(ids)
-    }
     
     private func fraction(_ step: Int) -> Double {
         progress.total > 0 ? Double(step) / Double(progress.total) : 0
-    }
-    
-    private var numberPlaceholder: String {
-        let rules = viewModel.question.validation
-        switch (rules.min, rules.max) {
-        case let (min?, max?):
-            return "\(min.formatted()) – \(max.formatted())"
-        case let (min?, nil):  
-            return String(localized: .minPlaceholder(min.formatted()))
-        case let (nil, max?):
-            return String(localized: .maxPlaceholder(max.formatted()))
-        case (nil, nil):
-            return String(localized: .enterNumber)
-        }
     }
 }

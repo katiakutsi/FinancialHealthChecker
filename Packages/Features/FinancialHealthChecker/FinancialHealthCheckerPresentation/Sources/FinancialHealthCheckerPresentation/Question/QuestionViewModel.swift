@@ -62,4 +62,49 @@ public final class QuestionViewModel {
             problem = .tryAgain
         }
     }
+    
+    public var fixAnswerMessage: String? {
+        if case .fixAnswer(let message) = problem {
+            return message
+        }
+        return nil
+    }
+
+    public func isSelected(_ id: String) -> Bool {
+        switch answer {
+        case .single(let selected):
+            selected == id
+        case .multiple(let selected):
+            selected.contains(id)
+        default:
+            false
+        }
+    }
+
+    public func toggle(_ id: String) {
+        var ids: [String] = []
+        if case .multiple(let current) = answer {
+            ids = current
+        }
+        if let index = ids.firstIndex(of: id) {
+            ids.remove(at: index)
+        } else {
+            ids.append(id)
+        }
+        answer = ids.isEmpty ? nil : .multiple(ids)
+    }
+    
+    public var numberPlaceholder: String {
+        let rules = question.validation
+        switch (rules.min, rules.max) {
+        case let (min?, max?):
+            return "\(min.formatted()) – \(max.formatted())"
+        case let (min?, nil):
+            return String(localized: .minPlaceholder(min.formatted()))
+        case let (nil, max?):
+            return String(localized: .maxPlaceholder(max.formatted()))
+        case (nil, nil):
+            return String(localized: .enterNumber)
+        }
+    }
 }
